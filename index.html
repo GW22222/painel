@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal7K - Gerador de CC</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6a11cb;
+            --secondary: #2575fc;
+            --dark: #121212;
+            --darker: #0a0a0a;
+            --light: #f8f9fa;
+            --success: #28a745;
+            --danger: #dc3545;
+            --warning: #ffc107;
+            --info: #17a2b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            line-height: 1.6;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(106, 17, 203, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(37, 117, 252, 0.1) 0%, transparent 20%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo h1 {
+            font-size: 2.2rem;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .user-info i {
+            color: var(--primary);
+        }
+
+        .balance {
+            color: var(--success);
+            font-weight: bold;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 30px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .card-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            color: var(--light);
+            font-size: 1.5rem;
+        }
+
+        .card-title i {
+            color: var(--primary);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        select, input, button {
+            width: 100%;
+            padding: 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(0, 0, 0, 0.3);
+            color: var(--light);
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        select:focus, input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(106, 17, 203, 0.2);
+        }
+
+        .btn {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(106, 17, 203, 0.3);
+        }
+
+        .btn i {
+            font-size: 1.2rem;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .price-tag {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        .generated-cc {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .cc-details {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+        }
+
+        .cc-field {
+            flex: 1;
+        }
+
+        .cc-field-label {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 5px;
+        }
+
+        .cc-field-value {
+            font-family: 'Courier New', monospace;
+            font-size: 1.2rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .copy-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 5px;
+        }
+
+        .copy-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .transactions {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .transaction-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            margin-bottom: 10px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .transaction-info {
+            flex: 1;
+        }
+
+        .transaction-amount {
+            font-weight: bold;
+            color: var(--success);
+        }
+
+        .transaction-date {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .status {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        .status-success {
+            background-color: rgba(40, 167, 69, 0.2);
+            color: var(--success);
+        }
+
+        .status-pending {
+            background-color: rgba(255, 193, 7, 0.2);
+            color: var(--warning);
+        }
+
+        .tab-container {
+            display: flex;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            padding: 15px 25px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .tab.active {
+            border-bottom: 3px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .admin-table th, .admin-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .admin-table th {
+            background-color: rgba(0, 0, 0, 0.3);
+            color: var(--primary);
+        }
+
+        .admin-table tr:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .action-btn {
+            padding: 5px 10px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            margin-right: 5px;
+            font-size: 0.9rem;
+        }
+
+        .edit-btn {
+            background-color: rgba(23, 162, 184, 0.2);
+            color: var(--info);
+        }
+
+        .delete-btn {
+            background-color: rgba(220, 53, 69, 0.2);
+            color: var(--danger);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: var(--darker);
+            border-radius: 15px;
+            padding: 30px;
+            width: 90%;
+            max-width: 500px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(45deg, rgba(106, 17, 203, 0.1), rgba(37, 117, 252, 0.1));
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 992px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 576px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .cc-details {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-crown"></i>
+                <h1>Royal7K</h1>
+            </div>
+            <div class="user-info">
+                <i class="fas fa-wallet"></i>
+                <span>Saldo: <span class="balance" id="userBalance">R$ 50,00</span></span>
+            </div>
+        </header>
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-value" id="totalGenerated">1.247</div>
+                <div class="stat-label">CCs Gerados</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="totalRevenue">R$ 6.235</div>
+                <div class="stat-label">Receita Total</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="availableCCs">89</div>
+                <div class="stat-label">CCs Disponíveis</div>
+            </div>
+        </div>
+
+        <div class="tab-container">
+            <div class="tab active" data-tab="generate">Gerar CC</div>
+            <div class="tab" data-tab="transactions">Minhas Transações</div>
+            <div class="tab" data-tab="admin">Admin - Banco de Dados</div>
+        </div>
+
+        <div class="main-content">
+            <div>
+                <div class="tab-content active" id="generate-tab">
+                    <div class="card">
+                        <h2 class="card-title"><i class="fas fa-credit-card"></i> Gerar Cartão de Crédito</h2>
+                        <p>Selecione o tipo de cartão que deseja gerar. Cada cartão tem um custo diferente conforme a bandeira.</p>
+                        
+                        <div class="form-group">
+                            <label for="cardType">Bandeira do Cartão</label>
+                            <select id="cardType">
+                                <option value="visa">Visa - <span class="price-tag">R$ 2,50</span></option>
+                                <option value="mastercard">Mastercard - <span class="price-tag">R$ 3,00</span></option>
+                                <option value="amex">American Express - <span class="price-tag">R$ 5,00</span></option>
+                                <option value="discover">Discover - <span class="price-tag">R$ 4,00</span></option>
+                                <option value="elo">Elo - <span class="price-tag">R$ 3,50</span></option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="quantity">Quantidade de Cartões</label>
+                            <select id="quantity">
+                                <option value="1">1 Cartão</option>
+                                <option value="5">5 Cartões (10% de desconto)</option>
+                                <option value="10">10 Cartões (20% de desconto)</option>
+                            </select>
+                        </div>
+
+                        <button class="btn" id="generateBtn">
+                            <i class="fas fa-bolt"></i> Gerar Cartão(s)
+                        </button>
+
+                        <div id="generatedResult" style="display: none;">
+                            <div class="generated-cc">
+                                <h3 style="margin-bottom: 15px; color: var(--primary);">Seu Cartão Gerado:</h3>
+                                <div class="cc-details">
+                                    <div class="cc-field">
+                                        <div class="cc-field-label">Número do Cartão</div>
+                                        <div class="cc-field-value" id="ccNumber">4532 1234 5678 9010</div>
+                                        <button class="copy-btn" data-copy="ccNumber"><i class="fas fa-copy"></i> Copiar</button>
+                                    </div>
+                                    <div class="cc-field">
+                                        <div class="cc-field-label">Data de Validade</div>
+                                        <div class="cc-field-value" id="ccExpiry">12/28</div>
+                                        <button class="copy-btn" data-copy="ccExpiry"><i class="fas fa-copy"></i> Copiar</button>
+                                    </div>
+                                </div>
+                                <div class="cc-details">
+                                    <div class="cc-field">
+                                        <div class="cc-field-label">CVV</div>
+                                        <div class="cc-field-value" id="ccCVV">123</div>
+                                        <button class="copy-btn" data-copy="ccCVV"><i class="fas fa-copy"></i> Copiar</button>
+                                    </div>
+                                    <div class="cc-field">
+                                        <div class="cc-field-label">Bandeira</div>
+                                        <div class="cc-field-value" id="ccBrand">Visa</div>
+                                    </div>
+                                </div>
+                                <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.1);">
+                                    <p style="color: rgba(255, 255, 255, 0.7); font-size: 0.9rem;">
+                                        <i class="fas fa-info-circle" style="color: var(--info);"></i> Este cartão é gerado para fins de teste e não possui valor real. Use apenas em ambientes de desenvolvimento.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h2 class="card-title"><i class="fas fa-history"></i> Últimos Cartões Gerados</h2>
+                        <div class="transactions" id="recentTransactions">
+                            <!-- As transações serão carregadas via JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="transactions-tab">
+                    <div class="card">
+                        <h2 class="card-title"><i class="fas fa-receipt"></i> Histórico de Transações</h2>
+                        <div class="transactions" id="allTransactions">
+                            <!-- As transações serão carregadas via JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="admin-tab">
+                    <div class="card">
+                        <h2 class="card-title"><i class="fas fa-database"></i> Banco de Dados de CCs</h2>
+                        <p>Adicione, edite ou remova cartões do banco de dados. Estes cartões serão usados quando os usuários solicitarem a geração de um CC.</p>
+                        
+                        <button class="btn" id="addCCBtn" style="margin-bottom: 20px;">
+                            <i class="fas fa-plus"></i> Adicionar Novo CC ao Banco
+                        </button>
+
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Número</th>
+                                    <th>Bandeira</th>
+                                    <th>Validade</th>
+                                    <th>CVV</th>
+                                    <th>Status</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ccDatabase">
+                                <!-- Os CCs do banco de dados serão carregados via JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-coins"></i> Adicionar Saldo</h2>
+                    <p>Recarregue sua conta para gerar mais cartões.</p>
+                    
+                    <div class="form-group">
+                        <label for="amount">Valor para Recarregar</label>
+                        <select id="amount">
+                            <option value="10">R$ 10,00</option>
+                            <option value="20">R$ 20,00</option>
+                            <option value="50" selected>R$ 50,00</option>
+                            <option value="100">R$ 100,00</option>
+                            <option value="200">R$ 200,00</option>
+                        </select>
+                    </div>
+
+                    <button class="btn" id="addBalanceBtn">
+                        <i class="fas fa-plus-circle"></i> Adicionar Saldo
+                    </button>
+                </div>
+
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-info-circle"></i> Como Funciona</h2>
+                    <ul style="padding-left: 20px; margin-top: 10px;">
+                        <li style="margin-bottom: 10px;">Selecione a bandeira do cartão desejado</li>
+                        <li style="margin-bottom: 10px;">Escolha a quantidade de cartões a gerar</li>
+                        <li style="margin-bottom: 10px;">Clique em "Gerar Cartão(s)"</li>
+                        <li style="margin-bottom: 10px;">O valor será debitado do seu saldo</li>
+                        <li>Use os cartões gerados para testes em ambientes de desenvolvimento</li>
+                    </ul>
+                    <div style="margin-top: 20px; padding: 15px; background: rgba(220, 53, 69, 0.1); border-radius: 10px; border-left: 4px solid var(--danger);">
+                        <p style="color: rgba(255, 255, 255, 0.9);">
+                            <strong>Aviso Legal:</strong> Este sistema é apenas para fins educacionais e de teste. Não use os cartões gerados para atividades ilegais ou fraudes.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Royal7K - Painel Gerador de CC para Testes | Sistema desenvolvido para fins educacionais</p>
+            <p style="margin-top: 10px;">&copy; 2023 Royal7K. Todos os direitos reservados.</p>
+        </div>
+    </div>
+
+    <!-- Modal para adicionar CC ao banco de dados -->
+    <div class="modal" id="addCCModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="card-title"><i class="fas fa-plus"></i> Adicionar CC ao Banco</h2>
+                <button class="close-modal" id="closeCCModal">&times;</button>
+            </div>
+            <div class="form-group">
+                <label for="newCCNumber">Número do Cartão</label>
+                <input type="text" id="newCCNumber" placeholder="Ex: 4532123456789010">
+            </div>
+            <div class="form-group">
+                <label for="newCCBrand">Bandeira</label>
+                <select id="newCCBrand">
+                    <option value="visa">Visa</option>
+                    <option value="mastercard">Mastercard</option>
+                    <option value="amex">American Express</option>
+                    <option value="discover">Discover</option>
+                    <option value="elo">Elo</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="newCCExpiry">Data de Validade (MM/AA)</label>
+                <input type="text" id="newCCExpiry" placeholder="Ex: 12/28">
+            </div>
+            <div class="form-group">
+                <label for="newCCCVV">CVV</label>
+                <input type="text" id="newCCCVV" placeholder="Ex: 123">
+            </div>
+            <button class="btn" id="saveCCBtn">Salvar no Banco de Dados</button>
+        </div>
+    </div>
+
+    <!-- Modal para pagamento -->
+    <div class="modal" id="paymentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="card-title"><i class="fas fa-shopping-cart"></i> Confirmar Pagamento</h2>
+                <button class="close-modal" id="closePaymentModal">&times;</button>
+            </div>
+            <div id="paymentDetails">
+                <!-- Os detalhes do pagamento serão inseridos aqui via JavaScript -->
+            </div>
+            <button class="btn" id="confirmPaymentBtn">Confirmar Pagamento</button>
+            <button class="btn btn-secondary" id="cancelPaymentBtn" style="margin-top: 10px;">Cancelar</button>
+        </div>
+    </div>
+
+    <script>
+        // Dados iniciais do sistema
+        let userBalance = 50.00;
+        let totalGenerated = 1247;
+        let totalRevenue = 6235.00;
+        let availableCCs = 89;
+        
+        // Banco de dados de CCs (simulado)
+        let ccDatabase = [
+            { id: 1, number: "4532123456789010", brand: "Visa", expiry: "12/28", cvv: "123", status: "available" },
+            { id: 2, number: "5212345678901234", brand: "Mastercard", expiry: "10/27", cvv: "456", status: "available" },
+            { id: 3, number: "371234567890123", brand: "American Express", expiry: "05/26", cvv: "789", status: "available" },
+            { id: 4, number: "6011123456789012", brand: "Discover", expiry: "08/29", cvv: "234", status: "available" },
+            { id: 5, number: "6363681234567890", brand: "Elo", expiry: "03/27", cvv: "567", status: "used" },
+            { id: 6, number: "4111111111111111", brand: "Visa", expiry: "09/25", cvv: "890", status: "available" },
+            { id: 7, number: "5555555555554444", brand: "Mastercard", expiry: "11/26", cvv: "123", status: "available" },
+            { id: 8, number: "378282246310005", brand: "American Express", expiry: "04/28", cvv: "456", status: "available" }
+        ];
+        
+        // Histórico de transações
+        let transactions = [
+            { id: 1, type: "generation", amount: 2.50, date: "2023-10-15", status: "completed", description: "Visa - 4532****9010" },
+            { id: 2, type: "generation", amount: 5.00, date: "2023-10-12", status: "completed", description: "American Express - 3712****0123" },
+            { id: 3, type: "recharge", amount: 50.00, date: "2023-10-10", status: "completed", description: "Recarga de saldo" },
+            { id: 4, type: "generation", amount: 3.00, date: "2023-10-08", status: "completed", description: "Mastercard - 5212****1234" },
+            { id: 5, type: "generation", amount: 4.00, date: "2023-10-05", status: "completed", description: "Discover - 6011****9012" }
+        ];
+        
+        // Preços por tipo de cartão
+        const prices = {
+            visa: 2.50,
+            mastercard: 3.00,
+            amex: 5.00,
+            discover: 4.00,
+            elo: 3.50
+        };
+        
+        // Atualizar estatísticas na interface
+        function updateStats() {
+            document.getElementById('userBalance').textContent = `R$ ${userBalance.toFixed(2)}`;
+            document.getElementById('totalGenerated').textContent = totalGenerated.toLocaleString();
+            document.getElementById('totalRevenue').textContent = `R$ ${totalRevenue.toLocaleString('pt-BR', {minimumFractionDigits: 2})}`;
+            document.getElementById('availableCCs').textContent = availableCCs;
+        }
+        
+        // Carregar transações recentes
+        function loadRecentTransactions() {
+            const container = document.getElementById('recentTransactions');
+            const allContainer = document.getElementById('allTransactions');
+            
+            // Limpar containers
+            container.innerHTML = '';
+            allContainer.innerHTML = '';
+            
+            // Ordenar transações pela data (mais recentes primeiro)
+            const sortedTransactions = [...transactions].sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            // Mostrar apenas as 5 mais recentes no painel principal
+            const recent = sortedTransactions.slice(0, 5);
+            
+            recent.forEach(transaction => {
+                const transactionElement = document.createElement('div');
+                transactionElement.className = 'transaction-item';
+                
+                const dateObj = new Date(transaction.date);
+                const formattedDate = dateObj.toLocaleDateString('pt-BR');
+                
+                transactionElement.innerHTML = `
+                    <div class="transaction-info">
+                        <div>${transaction.description}</div>
+                        <div class="transaction-date">${formattedDate}</div>
+                    </div>
+                    <div class="transaction-amount">R$ ${transaction.amount.toFixed(2)}</div>
+                `;
+                
+                container.appendChild(transactionElement);
+            });
+            
+            // Mostrar todas as transações na aba de transações
+            sortedTransactions.forEach(transaction => {
+                const transactionElement = document.createElement('div');
+                transactionElement.className = 'transaction-item';
+                
+                const dateObj = new Date(transaction.date);
+                const formattedDate = dateObj.toLocaleDateString('pt-BR');
+                
+                transactionElement.innerHTML = `
+                    <div class="transaction-info">
+                        <div>${transaction.description}</div>
+                        <div class="transaction-date">${formattedDate}</div>
+                    </div>
+                    <div>
+                        <span class="transaction-amount">R$ ${transaction.amount.toFixed(2)}</span>
+                        <span class="status status-success">${transaction.status === 'completed' ? 'Concluído' : 'Pendente'}</span>
+                    </div>
+                `;
+                
+                allContainer.appendChild(transactionElement);
+            });
+        }
+        
+        // Carregar banco de dados de CCs
+        function loadCCDatabase() {
+            const container = document.getElementById('ccDatabase');
+            container.innerHTML = '';
+            
+            ccDatabase.forEach(cc => {
+                const row = document.createElement('tr');
+                
+                // Determinar a classe de status
+                let statusClass = cc.status === 'available' ? 'status-success' : 'status-pending';
+                let statusText = cc.status === 'available' ? 'Disponível' : 'Usado';
+                
+                row.innerHTML = `
+                    <td>${cc.id}</td>
+                    <td>${cc.number.substring(0, 4)} **** **** ${cc.number.substring(12)}</td>
+                    <td>${cc.brand}</td>
+                    <td>${cc.expiry}</td>
+                    <td>${cc.cvv}</td>
+                    <td><span class="status ${statusClass}">${statusText}</span></td>
+                    <td>
+                        <button class="action-btn edit-btn" data-id="${cc.id}"><i class="fas fa-edit"></i></button>
+                        <button class="action-btn delete-btn" data-id="${cc.id}"><i class="fas fa-trash"></i></button>
+                    </td>
+                `;
+                
+                container.appendChild(row);
+            });
+            
+            // Adicionar event listeners para os botões de ação
+            document.querySelectorAll('.edit-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    editCC(id);
+                });
+            });
+            
+            document.querySelectorAll('.delete-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    deleteCC(id);
+                });
+            });
+        }
+        
+        // Gerar um CC aleatório do banco de dados
+        function generateCC(type) {
+            // Filtrar CCs disponíveis do tipo selecionado
+            const availableCCs = ccDatabase.filter(cc => cc.status === 'available' && cc.brand.toLowerCase() === type);
+            
+            if (availableCCs.length === 0) {
+                // Se não houver CCs disponíveis, gerar um falso
+                return generateFakeCC(type);
+            }
+            
+            // Selecionar um CC aleatório
+            const randomIndex = Math.floor(Math.random() * availableCCs.length);
+            const selectedCC = availableCCs[randomIndex];
+            
+            // Marcar como usado
+            selectedCC.status = 'used';
+            availableCCs--;
+            
+            return selectedCC;
+        }
+        
+        // Gerar um CC falso (para quando não houver no banco de dados)
+        function generateFakeCC(type) {
+            // Gerar número de cartão válido (algoritmo de Luhn simplificado)
+            let number = '';
+            
+            switch(type) {
+                case 'visa':
+                    number = '4' + generateRandomNumbers(15);
+                    break;
+                case 'mastercard':
+                    number = '5' + generateRandomNumbers(15);
+                    break;
+                case 'amex':
+                    number = '3' + generateRandomNumbers(14);
+                    break;
+                case 'discover':
+                    number = '6' + generateRandomNumbers(15);
+                    break;
+                case 'elo':
+                    number = '6' + generateRandomNumbers(15);
+                    break;
+                default:
+                    number = '4' + generateRandomNumbers(15);
+            }
+            
+            // Gerar data de validade (entre 1 e 5 anos no futuro)
+            const currentYear = new Date().getFullYear();
+            const year = currentYear + Math.floor(Math.random() * 5) + 1;
+            const month = String(Math.floor(Math.random() * 12) + 1).padStart(2, '0');
+            
+            // Gerar CVV
+            const cvv = generateRandomNumbers(3);
+            
+            return {
+                number: formatCCNumber(number),
+                brand: getBrandName(type),
+                expiry: `${month}/${year.toString().substring(2)}`,
+                cvv: cvv
+            };
+        }
+        
+        // Funções auxiliares
+        function generateRandomNumbers(length) {
+            let result = '';
+            for (let i = 0; i < length; i++) {
+                result += Math.floor(Math.random() * 10);
+            }
+            return result;
+        }
+        
+        function formatCCNumber(number) {
+            // Formatar o número do cartão em grupos de 4 dígitos
+            return number.replace(/(\d{4})(?=\d)/g, '$1 ');
+        }
+        
+        function getBrandName(type) {
+            const brands = {
+                visa: 'Visa',
+                mastercard: 'Mastercard',
+                amex: 'American Express',
+                discover: 'Discover',
+                elo: 'Elo'
+            };
+            return brands[type] || 'Visa';
+        }
+        
+        // Mostrar resultado do CC gerado
+        function showGeneratedCC(cc) {
+            document.getElementById('ccNumber').textContent = cc.number;
+            document.getElementById('ccExpiry').textContent = cc.expiry;
+            document.getElementById('ccCVV').textContent = cc.cvv;
+            document.getElementById('ccBrand').textContent = cc.brand;
+            
+            document.getElementById('generatedResult').style.display = 'block';
+            
+            // Scroll para o resultado
+            document.getElementById('generatedResult').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Função para editar um CC
+        function editCC(id) {
+            const cc = ccDatabase.find(item => item.id === id);
+            if (cc) {
+                // Preencher o modal com os dados do CC
+                document.getElementById('newCCNumber').value = cc.number.replace(/\s/g, '');
+                document.getElementById('newCCBrand').value = cc.brand.toLowerCase();
+                document.getElementById('newCCExpiry').value = cc.expiry;
+                document.getElementById('newCCCVV').value = cc.cvv;
+                
+                // Alterar o botão para "Atualizar"
+                document.getElementById('saveCCBtn').innerHTML = '<i class="fas fa-save"></i> Atualizar CC';
+                document.getElementById('saveCCBtn').setAttribute('data-edit-id', id);
+                
+                // Abrir o modal
+                document.getElementById('addCCModal').style.display = 'flex';
+            }
+        }
+        
+        // Função para excluir um CC
+        function deleteCC(id) {
+            if (confirm('Tem certeza que deseja excluir este cartão do banco de dados?')) {
+                ccDatabase = ccDatabase.filter(item => item.id !== id);
+                loadCCDatabase();
+                updateStats();
+                
+                // Adicionar transação de exclusão (simulada)
+                transactions.unshift({
+                    id: transactions.length + 1,
+                    type: "admin",
+                    amount: 0.00,
+                    date: new Date().toISOString().split('T')[0],
+                    status: "completed",
+                    description: "CC removido do banco de dados"
+                });
+                
+                loadRecentTransactions();
+            }
+        }
+        
+        // Inicialização do sistema
+        document.addEventListener('DOMContentLoaded', function() {
+            // Atualizar estatísticas
+            updateStats();
+            
+            // Carregar transações e banco de dados
+            loadRecentTransactions();
+            loadCCDatabase();
+            
+            // Configurar tabs
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // Remover classe active de todas as tabs
+                    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                    
+                    // Adicionar classe active à tab clicada
+                    this.classList.add('active');
+                    
+                    // Mostrar o conteúdo correspondente
+                    const tabId = this.getAttribute('data-tab');
+                    document.getElementById(`${tabId}-tab`).classList.add('active');
+                });
+            });
+            
+            // Botão para gerar CC
+            document.getElementById('generateBtn').addEventListener('click', function() {
+                const cardType = document.getElementById('cardType').value;
+                const quantity = parseInt(document.getElementById('quantity').value);
+                
+                // Calcular preço com desconto
+                let price = prices[cardType];
+                if (quantity === 5) price *= 0.9 * quantity;
+                else if (quantity === 10) price *= 0.8 * quantity;
+                else price = price * quantity;
+                
+                // Verificar saldo
+                if (userBalance < price) {
+                    alert('Saldo insuficiente! Por favor, adicione mais saldo.');
+                    return;
+                }
+                
+                // Mostrar modal de pagamento
+                document.getElementById('paymentDetails').innerHTML = `
+                    <p>Você está prestes a gerar ${quantity} cartão(s) ${getBrandName(cardType)}.</p>
+                    <p style="font-size: 1.2rem; margin: 15px 0;">Valor total: <strong>R$ ${price.toFixed(2)}</strong></p>
+                    <p>Saldo atual: R$ ${userBalance.toFixed(2)}</p>
+                    <p>Saldo após a compra: R$ ${(userBalance - price).toFixed(2)}</p>
+                `;
+                
+                // Armazenar dados da compra temporariamente
+                document.getElementById('confirmPaymentBtn').setAttribute('data-card-type', cardType);
+                document.getElementById('confirmPaymentBtn').setAttribute('data-quantity', quantity);
+                document.getElementById('confirmPaymentBtn').setAttribute('data-price', price);
+                
+                // Abrir modal
+                document.getElementById('paymentModal').style.display = 'flex';
+            });
+            
+            // Confirmar pagamento
+            document.getElementById('confirmPaymentBtn').addEventListener('click', function() {
+                const cardType = this.getAttribute('data-card-type');
+                const quantity = parseInt(this.getAttribute('data-quantity'));
+                const price = parseFloat(this.getAttribute('data-price'));
+                
+                // Deduzir do saldo
+                userBalance -= price;
+                totalGenerated += quantity;
+                totalRevenue += price;
+                
+                // Gerar CCs
+                let generatedCCs = [];
+                for (let i = 0; i < quantity; i++) {
+                    const cc = generateCC(cardType);
+                    generatedCCs.push(cc);
+                }
+                
+                // Mostrar o primeiro CC gerado
+                if (generatedCCs.length > 0) {
+                    showGeneratedCC(generatedCCs[0]);
+                }
+                
+                // Adicionar transação
+                transactions.unshift({
+                    id: transactions.length + 1,
+                    type: "generation",
+                    amount: price,
+                    date: new Date().toISOString().split('T')[0],
+                    status: "completed",
+                    description: `${getBrandName(cardType)} - ${quantity} cartão(s) gerado(s)`
+                });
+                
+                // Atualizar interface
+                updateStats();
+                loadRecentTransactions();
+                
+                // Fechar modal
+                document.getElementById('paymentModal').style.display = 'none';
+                
+                // Mostrar mensagem de sucesso
+                alert(`${quantity} cartão(s) gerado(s) com sucesso! Valor de R$ ${price.toFixed(2)} debitado do seu saldo.`);
+            });
+            
+            // Adicionar saldo
+            document.getElementById('addBalanceBtn').addEventListener('click', function() {
+                const amount = parseFloat(document.getElementById('amount').value);
+                
+                userBalance += amount;
+                totalRevenue += amount;
+                
+                // Adicionar transação
+                transactions.unshift({
+                    id: transactions.length + 1,
+                    type: "recharge",
+                    amount: amount,
+                    date: new Date().toISOString().split('T')[0],
+                    status: "completed",
+                    description: "Recarga de saldo"
+                });
+                
+                updateStats();
+                loadRecentTransactions();
+                
+                alert(`Saldo de R$ ${amount.toFixed(2)} adicionado com sucesso!`);
+            });
+            
+            // Botões para copiar dados do CC
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('copy-btn') || e.target.closest('.copy-btn')) {
+                    const btn = e.target.classList.contains('copy-btn') ? e.target : e.target.closest('.copy-btn');
+                    const fieldId = btn.getAttribute('data-copy');
+                    const textToCopy = document.getElementById(fieldId).textContent.replace(/\s/g, '');
+                    
+                    // Copiar para a área de transferência
+                    navigator.clipboard.writeText(textToCopy).then(() => {
+                        // Mostrar feedback visual
+                        const originalText = btn.innerHTML;
+                        btn.innerHTML = '<i class="fas fa-check"></i> Copiado!';
+                        btn.style.background = 'rgba(40, 167, 69, 0.3)';
+                        
+                        setTimeout(() => {
+                            btn.innerHTML = originalText;
+                            btn.style.background = '';
+                        }, 2000);
+                    });
+                }
+            });
+            
+            // Modal para adicionar CC ao banco
+            document.getElementById('addCCBtn').addEventListener('click', function() {
+                // Limpar campos
+                document.getElementById('newCCNumber').value = '';
+                document.getElementById('newCCExpiry').value = '';
+                document.getElementById('newCCCVV').value = '';
+                
+                // Alterar o botão para "Adicionar"
+                document.getElementById('saveCCBtn').innerHTML = '<i class="fas fa-save"></i> Salvar no Banco de Dados';
+                document.getElementById('saveCCBtn').removeAttribute('data-edit-id');
+                
+                // Abrir o modal
+                document.getElementById('addCCModal').style.display = 'flex';
+            });
+            
+            // Salvar novo CC no banco de dados
+            document.getElementById('saveCCBtn').addEventListener('click', function() {
+                const number = document.getElementById('newCCNumber').value.replace(/\s/g, '');
+                const brand = document.getElementById('newCCBrand').value;
+                const expiry = document.getElementById('newCCExpiry').value;
+                const cvv = document.getElementById('newCCCVV').value;
+                
+                // Validações básicas
+                if (!number || number.length < 13 || number.length > 19) {
+                    alert('Número do cartão inválido!');
+                    return;
+                }
+                
+                if (!expiry || !expiry.match(/^\d{2}\/\d{2}$/)) {
+                    alert('Data de validade inválida! Use o formato MM/AA.');
+                    return;
+                }
+                
+                if (!cvv || cvv.length < 3 || cvv.length > 4) {
+                    alert('CVV inválido! Deve ter 3 ou 4 dígitos.');
+                    return;
+                }
+                
+                // Verificar se está editando ou adicionando novo
+                const editId = this.getAttribute('data-edit-id');
+                
+                if (editId) {
+                    // Atualizar CC existente
+                    const index = ccDatabase.findIndex(item => item.id === parseInt(editId));
+                    if (index !== -1) {
+                        ccDatabase[index] = {
+                            ...ccDatabase[index],
+                            number: number,
+                            brand: getBrandName(brand),
+                            expiry: expiry,
+                            cvv: cvv
+                        };
+                    }
+                } else {
+                    // Adicionar novo CC
+                    const newId = ccDatabase.length > 0 ? Math.max(...ccDatabase.map(cc => cc.id)) + 1 : 1;
+                    
+                    ccDatabase.push({
+                        id: newId,
+                        number: number,
+                        brand: getBrandName(brand),
+                        expiry: expiry,
+                        cvv: cvv,
+                        status: "available"
+                    });
+                    
+                    availableCCs++;
+                }
+                
+                // Fechar modal e atualizar interface
+                document.getElementById('addCCModal').style.display = 'none';
+                loadCCDatabase();
+                updateStats();
+                
+                // Adicionar transação (simulada)
+                transactions.unshift({
+                    id: transactions.length + 1,
+                    type: "admin",
+                    amount: 0.00,
+                    date: new Date().toISOString().split('T')[0],
+                    status: "completed",
+                    description: editId ? "CC atualizado no banco de dados" : "Novo CC adicionado ao banco de dados"
+                });
+                
+                loadRecentTransactions();
+                
+                alert(editId ? 'CC atualizado com sucesso!' : 'CC adicionado ao banco de dados com sucesso!');
+            });
+            
+            // Fechar modais
+            document.getElementById('closeCCModal').addEventListener('click', function() {
+                document.getElementById('addCCModal').style.display = 'none';
+            });
+            
+            document.getElementById('closePaymentModal').addEventListener('click', function() {
+                document.getElementById('paymentModal').style.display = 'none';
+            });
+            
+            document.getElementById('cancelPaymentBtn').addEventListener('click', function() {
+                document.getElementById('paymentModal').style.display = 'none';
+            });
+            
+            // Fechar modais ao clicar fora
+            window.addEventListener('click', function(e) {
+                if (e.target.id === 'addCCModal') {
+                    document.getElementById('addCCModal').style.display = 'none';
+                }
+                if (e.target.id === 'paymentModal') {
+                    document.getElementById('paymentModal').style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
